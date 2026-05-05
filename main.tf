@@ -11,7 +11,7 @@ provider "aws" {
 
 resource "aws_instance" "voice_guard_server" {
   ami           = "ami-0c7217cdde317cfec" # Ubuntu 22.04 LTS (Verify for your region)
-  instance_type = "t2.micro"             # Stays in Free Tier
+  instance_type = "t3.micro"             # Stays in Free Tier
   key_name      = "voice-guard-key"      # The name of the key you created in AWS
 
   vpc_security_group_ids = [aws_security_group.voice_guard_sg.id]
