@@ -1,3 +1,10 @@
+terraform {
+  backend "s3" {
+    bucket = "voice-guard-terraform-state-37891" # Put your bucket name here
+    key    = "state/terraform.tfstate"
+    region = "us-east-1"
+  }
+}
 provider "aws" {
   region = "us-east-1" # You can change this to your preferred region
 }
@@ -5,7 +12,7 @@ provider "aws" {
 resource "aws_instance" "voice_guard_server" {
   ami           = "ami-0c7217cdde317cfec" # Ubuntu 22.04 LTS (Verify for your region)
   instance_type = "t2.micro"             # Stays in Free Tier
-  key_name      = "cf-kp"      # The name of the key you created in AWS
+  key_name      = "voice-guard-key"      # The name of the key you created in AWS
 
   vpc_security_group_ids = [aws_security_group.voice_guard_sg.id]
 
